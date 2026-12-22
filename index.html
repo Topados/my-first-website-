@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d0b">
+<meta name="description" content="FORMA — планы тренировок, библиотека упражнений, таймер и дневник активности.">
+<title>FORMA — тренируйся осознанно</title>
+<style>
+:root{--bg:#090d0b;--panel:#111815;--panel2:#151e19;--line:#25332b;--text:#f2f7f3;--muted:#9aa99f;--green:#b7f36b;--green2:#8edb45;--white:#fff;--radius:22px;--shadow:0 18px 55px #0007}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#1b3021 0,transparent 36%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}.topbar{position:sticky;top:0;z-index:20;background:#090d0beF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff12}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.13em;font-size:19px}.brand-mark{width:32px;height:32px;border-radius:10px;background:var(--green);display:grid;place-items:center;color:#0b100c;font-weight:1000;font-size:18px}.navlinks{display:flex;align-items:center;gap:24px;color:#c1ccc4;font-size:14px}.navlinks a:hover{color:var(--green)}.nav-cta,.primary{background:var(--green);color:#10170d;border:0;border-radius:999px;padding:12px 19px;font-weight:800;transition:.2s}.nav-cta:hover,.primary:hover{background:#cbff8b;transform:translateY(-2px)}.menu-btn{display:none;background:transparent;color:var(--text);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.lang-switch{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:99px;background:#ffffff08}.lang-btn{border:0;background:transparent;color:var(--muted);padding:7px 10px;border-radius:99px;font-size:12px;font-weight:800}.lang-btn.active{background:var(--green);color:#10170d}.hero{padding:82px 0 64px;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green)}h1{font-size:clamp(44px,6.6vw,78px);line-height:.98;letter-spacing:-.065em;margin:22px 0 24px;max-width:680px}h1 span{color:var(--green)}.hero-copy{color:var(--muted);font-size:18px;max-width:560px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}.secondary{border:1px solid #465449;background:#ffffff08;color:var(--text);border-radius:999px;padding:12px 19px;font-weight:700}.secondary:hover{border-color:var(--green);color:var(--green)}.hero-note{margin-top:22px;color:#74847a;font-size:12px}.hero-visual{position:relative;min-height:440px;border:1px solid #ffffff16;border-radius:30px;overflow:hidden;background:linear-gradient(145deg,#1c3022,#0e1511 62%);box-shadow:var(--shadow);padding:24px}.hero-visual:before{content:"";position:absolute;width:310px;height:310px;border-radius:50%;background:#a6f05a20;filter:blur(30px);right:-60px;top:-50px}.visual-top{display:flex;justify-content:space-between;position:relative;z-index:1;color:#c6d1c9;font-size:12px}.visual-number{font-size:clamp(80px,13vw,150px);font-weight:900;letter-spacing:-.1em;line-height:1;color:var(--green);margin:62px 0 4px;position:relative}.visual-label{font-size:22px;font-weight:800;position:relative}.visual-bottom{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px;position:relative}.mini-stat{background:#07100bc9;border:1px solid #ffffff15;border-radius:16px;padding:14px}.mini-stat b{display:block;font-size:21px}.mini-stat small{color:var(--muted)}.section{padding:70px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}.kicker{color:var(--green);font-size:11px;letter-spacing:.16em;font-weight:900;text-transform:uppercase}.section h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.045em;line-height:1.05;margin:10px 0}.sub{color:var(--muted);max-width:600px;margin:0}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#151f19,#101612);border:1px solid var(--line);border-radius:var(--radius);padding:23px;transition:.22s}.card:hover{transform:translateY(-4px);border-color:#63834b}.card-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:#b7f36b18;color:var(--green);font-size:22px;margin-bottom:22px}.card h3{margin:0 0 9px;font-size:20px}.card p{margin:0;color:var(--muted);font-size:14px}.tag{display:inline-flex;border:1px solid #3b4b3e;color:#b9c9bd;border-radius:99px;padding:5px 9px;font-size:11px;margin:0 5px 8px 0}.plan-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:18px}.day-list{display:grid;gap:9px}.day-btn{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:15px 16px;border-radius:14px;text-align:left;display:flex;justify-content:space-between}.day-btn.active{background:#1b2b1d;border-color:#789d50;color:var(--green)}.plan-detail{min-height:310px}.plan-detail h3{font-size:25px;margin:3px 0 8px}.exercise-row{display:flex;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff12}.exercise-row:last-child{border:0}.exercise-row small{display:block;color:var(--muted);margin-top:3px}.dose{color:var(--green);font-weight:800;white-space:nowrap}.library-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.exercise-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}.exercise-card .symbol{font-size:25px;margin-bottom:14px}.exercise-card h3{margin:0 0 4px}.exercise-card p{color:var(--muted);font-size:13px;margin:0 0 13px}.filterbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:99px;padding:8px 14px;font-size:13px}.filter.active{background:var(--green);border-color:var(--green);color:#10170d;font-weight:800}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.timer-display{font-size:58px;font-weight:900;letter-spacing:-.06em;color:var(--green);text-align:center;margin:15px 0}.timer-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.timer-controls button{border-radius:99px;padding:10px 16px;border:1px solid var(--line);background:#ffffff08;color:var(--text)}.timer-controls .primary{background:var(--green);color:#10170d;border:0}.field{width:100%;background:#0b110d;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text);outline:none}.field:focus{border-color:var(--green)}.habit-list{display:grid;gap:10px;margin-top:15px}.habit{display:flex;align-items:center;gap:11px;color:#dce6de}.habit input{accent-color:var(--green);width:18px;height:18px}.progress-track{height:8px;background:#263329;border-radius:99px;overflow:hidden;margin:12px 0}.progress-fill{height:100%;width:0;background:var(--green);transition:width .25s}.advice{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.advice-item{padding:20px;border:1px solid var(--line);border-radius:18px;background:#111813}.advice-item b{display:block;margin-bottom:6px}.advice-item p{margin:0;color:var(--muted);font-size:14px}.footer{border-top:1px solid var(--line);padding:32px 0 45px;color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.notice{font-size:12px;color:#849187;max-width:700px;margin-top:15px}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--green);color:#10170d;padding:11px 18px;border-radius:99px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}.hidden{display:none!important}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:56px}.hero-visual{min-height:350px}.grid3,.library-grid{grid-template-columns:repeat(2,1fr)}.plan-layout{grid-template-columns:1fr}.day-list{grid-template-columns:repeat(4,1fr)}.day-btn{padding:11px 9px;font-size:12px;display:block}.day-btn span{display:block}.navlinks{gap:15px}}
+@media(max-width:600px){.wrap{width:min(100% - 28px,1160px)}.nav{height:66px;gap:10px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:#0d130f;border-bottom:1px solid var(--line);padding:18px 22px;flex-direction:column;align-items:flex-start}.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.hero{padding:45px 0 35px;gap:28px}.hero-copy{font-size:16px}.hero-visual{min-height:320px;padding:19px}.visual-number{margin-top:52px}.section{padding:52px 0}.section-head{display:block}.grid3,.library-grid,.tools-grid,.advice{grid-template-columns:1fr}.day-list{grid-template-columns:repeat(2,1fr)}.timer-display{font-size:50px}.card{padding:20px}.lang-btn{padding:7px 8px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">F</span> FORMA</a>
+<nav class="navlinks" id="navlinks">
+<a href="#plan" data-i18n="navPlan">Мой план</a><a href="#programs" data-i18n="navPrograms">Программы</a><a href="#library" data-i18n="navLibrary">Упражнения</a><a href="#advice" data-i18n="navAdvice">Советы</a><a href="#tools" data-i18n="navTools">Инструменты</a>
+</nav>
+<div style="display:flex;gap:10px;align-items:center">
+<div class="lang-switch" aria-label="Language"><button class="lang-btn active" data-lang="ru">RU</button><button class="lang-btn" data-lang="en">EN</button></div>
+<a class="nav-cta" href="#plan" data-i18n="navCta">Открыть план ↗</a><button class="menu-btn" id="menuBtn" aria-label="Открыть меню">☰</button>
+</div>
+</div></header>
+<main id="home">
+<section class="wrap hero">
+<div><div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">ТВОЙ РИТМ. ТВОИ ПРАВИЛА.</span></div>
+<h1 data-i18n="heroTitle">Сильнее в движении.<br><span>Спокойнее в голове.</span></h1>
+<p class="hero-copy" data-i18n="heroCopy">Тренируйся осознанно: понятные планы, техника упражнений и инструменты, которые помогают сохранять регулярность — без гонки за быстрыми результатами.</p>
+<div class="hero-actions"><a class="primary" href="#plan" data-i18n="heroPlan">Смотреть план →</a><a class="secondary" href="#library" data-i18n="heroLibrary">Изучить упражнения</a></div>
+<div class="hero-note" data-i18n="heroNote">Постепенность · Техника · Восстановление</div></div>
+<div class="hero-visual"><div class="visual-top"><span data-i18n="visualSystem">FORMA / ТРЕНИРОВОЧНАЯ СИСТЕМА</span><span>01 — 04</span></div><div class="visual-number">MOVE<span style="color:#f2f7f3">.</span></div><div class="visual-label" data-i18n="visualLabel">Прогресс — это последовательность.</div><div class="visual-bottom"><div class="mini-stat"><b>01</b><small data-i18n="stat1">Начни с доступного</small></div><div class="mini-stat"><b>02</b><small data-i18n="stat2">Соблюдай технику</small></div><div class="mini-stat"><b>03</b><small data-i18n="stat3">Давай время на отдых</small></div><div class="mini-stat"><b>04</b><small data-i18n="stat4">Отмечай регулярность</small></div></div></div>
+</section>
+<section class="section" id="programs"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="programKicker">С чего начать</div><h2 data-i18n="programTitle">Выбери свой формат</h2><p class="sub" data-i18n="programSub">Разные варианты активности — под разный опыт, доступное время и оборудование.</p></div></div>
+<div class="grid3">
+<article class="card"><div class="card-icon">◈</div><span class="tag" data-i18n="tagNoGear">Без оборудования</span><span class="tag" data-i18n="tagBasic">Базовый уровень</span><h3 data-i18n="homeWorkout">Домашняя тренировка</h3><p data-i18n="homeWorkoutDesc">Простые движения с собственным весом. Подходит, чтобы освоить базовую технику и выстроить привычку.</p></article>
+<article class="card"><div class="card-icon">✳</div><span class="tag" data-i18n="tagDumbbells">Гантели</span><span class="tag" data-i18n="tagStrength">Силовая база</span><h3 data-i18n="strengthWorkout">Силовая тренировка</h3><p data-i18n="strengthWorkoutDesc">Контролируемые упражнения с умеренной нагрузкой и достаточным отдыхом между подходами.</p></article>
+<article class="card"><div class="card-icon">⌁</div><span class="tag" data-i18n="tagMobility">Мобильность</span><span class="tag" data-i18n="tagRecovery">Восстановление</span><h3 data-i18n="lightDay">Лёгкий день</h3><p data-i18n="lightDayDesc">Спокойная ходьба, мягкая подвижность суставов и комфортная растяжка без боли.</p></article>
+</div></div></section>
+<section class="section" id="plan"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="planKicker">План на неделю</div><h2 data-i18n="planTitle">Мой тренировочный ритм</h2><p class="sub" data-i18n="planSub">Выбери день, чтобы посмотреть пример содержания. Настраивай нагрузку под свой уровень и самочувствие.</p></div></div>
+<div class="plan-layout"><div class="day-list" id="dayList">
+<button class="day-btn active" data-day="0"><span data-i18n="dayMon">Пн</span><span data-i18n="dayStrengthA">Сила A</span></button><button class="day-btn" data-day="1"><span data-i18n="dayTue">Вт</span><span data-i18n="dayRest">Отдых</span></button><button class="day-btn" data-day="2"><span data-i18n="dayWed">Ср</span><span data-i18n="dayStrengthB">Сила B</span></button><button class="day-btn" data-day="3"><span data-i18n="dayThu">Чт</span><span data-i18n="dayLight">Лёгкий</span></button><button class="day-btn" data-day="4"><span data-i18n="dayFri">Пт</span><span data-i18n="dayStrengthC">Сила C</span></button><button class="day-btn" data-day="5"><span data-i18n="daySat">Сб</span><span data-i18n="dayActivity">Активность</span></button><button class="day-btn" data-day="6"><span data-i18n="daySun">Вс</span><span data-i18n="dayRest">Отдых</span></button></div>
+<div class="card plan-detail" id="planDetail"><div class="kicker" id="planLabel">ПОНЕДЕЛЬНИК · СИЛА A</div><h3 id="planTitleDynamic">Базовая силовая</h3><p class="sub" id="planDesc">Пример занятия: спокойный темп, контроль движения, отдых между подходами.</p><div id="exerciseRows"></div></div></div>
+</div></section>
+<section class="section" id="library"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="libraryKicker">База движений</div><h2 data-i18n="libraryTitle">Библиотека упражнений</h2><p class="sub" data-i18n="librarySub">Краткие подсказки по технике. Начинай с комфортного варианта и прекращай движение при боли или плохом самочувствии.</p></div></div>
+<div class="filterbar" id="filters"><button class="filter active" data-filter="all" data-i18n="filterAll">Все</button><button class="filter" data-filter="upper" data-i18n="filterUpper">Верх тела</button><button class="filter" data-filter="lower" data-i18n="filterLower">Низ тела</button><button class="filter" data-filter="core" data-i18n="filterCore">Кор</button><button class="filter" data-filter="mobility" data-i18n="filterMobility">Мобильность</button></div>
+<div class="library-grid" id="libraryGrid"></div></div></section>
+<section class="section" id="tools"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="toolsKicker">Практика каждый день</div><h2 data-i18n="toolsTitle">Инструменты</h2><p class="sub" data-i18n="toolsSub">Небольшие инструменты для организации занятия и отслеживания привычки.</p></div></div>
+<div class="tools-grid">
+<div class="card"><div class="kicker">REST TIMER</div><h3 data-i18n="timerTitle">Таймер отдыха</h3><p class="sub" data-i18n="timerDesc">Выбери удобный интервал. Не торопись начинать следующий подход, если ещё не восстановился.</p><div class="timer-display" id="timerDisplay">01:00</div><div class="timer-controls"><button data-seconds="30">30 <span data-i18n="seconds">сек</span></button><button data-seconds="60" class="primary">60 <span data-i18n="seconds">сек</span></button><button data-seconds="90">90 <span data-i18n="seconds">сек</span></button><button id="timerToggle" data-i18n="start">Старт</button><button id="timerReset" data-i18n="reset">Сброс</button></div></div>
+<div class="card"><div class="kicker">WEEKLY CHECK-IN</div><h3 data-i18n="habitTitle">Отметки активности</h3><p class="sub" data-i18n="habitDesc">Отмечай выполненные пункты. Данные сохраняются на этом устройстве.</p><div class="progress-track"><div class="progress-fill" id="habitProgress"></div></div><small id="habitCount" style="color:var(--muted)">0 из 4 отмечено</small><div class="habit-list" id="habitList"><label class="habit"><input type="checkbox" data-habit="0"><span data-i18n="habit1">Провёл запланированную активность</span></label><label class="habit"><input type="checkbox" data-habit="1"><span data-i18n="habit2">Сделал разминку</span></label><label class="habit"><input type="checkbox" data-habit="2"><span data-i18n="habit3">Выделил время на восстановление</span></label><label class="habit"><input type="checkbox" data-habit="3"><span data-i18n="habit4">Соблюдал комфортный темп</span></label></div></div>
+</div></div></section>
+<section class="section" id="advice"><div class="wrap"><div class="section-head"><div><div class="kicker" data-i18n="adviceKicker">Умный подход</div><h2 data-i18n="adviceTitle">Основы хорошей тренировки</h2><p class="sub" data-i18n="adviceSub">Регулярность строится не на максимальной нагрузке, а на разумном балансе.</p></div></div>
+<div class="advice"><div class="advice-item"><b data-i18n="advice1Title">01 / Разминка</b><p data-i18n="advice1Text">Начинай с нескольких минут лёгких движений и постепенно переходи к основной части.</p></div><div class="advice-item"><b data-i18n="advice2Title">02 / Техника прежде всего</b><p data-i18n="advice2Text">Выбирай вариант упражнения, который можешь выполнять контролируемо и без боли.</p></div><div class="advice-item"><b data-i18n="advice3Title">03 / Восстановление — часть плана</b><p data-i18n="advice3Text">Чередуй нагрузку и отдых. Сон и паузы помогают поддерживать регулярность.</p></div><div class="advice-item"><b data-i18n="advice4Title">04 / Постепенность</b><p data-i18n="advice4Text">Не увеличивай одновременно объём, сложность и частоту занятий. Ориентируйся на самочувствие.</p></div></div>
+<p class="notice" data-i18n="notice">Информация на сайте носит общий образовательный характер и не заменяет консультацию квалифицированного специалиста. Примеры планов не являются медицинскими назначениями. Если есть травма, заболевание, ограничения или сомнения по нагрузке, обсуди тренировки со специалистом и ответственным взрослым. Не тренируйся через боль.</p>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="#home"><span class="brand-mark">F</span> FORMA</a><p data-i18n="footerLine">Двигайся осознанно. Сохраняй свой ритм.</p></div><div>© <span id="year"></span> FORMA · <span data-i18n="footerProject">Учебный фитнес-проект</span></div></div>
+<p style="margin-top:12px;font-size:12px;color:#9aa99f"><a href="https://repdb.co/" target="_blank" rel="nofollow noopener">Exercise data by RepDB (repdb.co)</a></p>
+</footer>
+<div class="toast" id="toast" aria-live="polite">Сохранено</div>
+<script>
+const translations={
+ru:{
+visualSystem:"FORMA / ТРЕНИРОВОЧНАЯ СИСТЕМА",navPlan:"Мой план",navPrograms:"Программы",navLibrary:"Упражнения",navAdvice:"Советы",navTools:"Инструменты",navCta:"Открыть план ↗",eyebrow:"ТВОЙ РИТМ. ТВОИ ПРАВИЛА.",heroTitle:'Сильнее в движении.<br><span>Спокойнее в голове.</span>',heroCopy:"Тренируйся осознанно: понятные планы, техника упражнений и инструменты, которые помогают сохранять регулярность — без гонки за быстрыми результатами.",heroPlan:"Смотреть план →",heroLibrary:"Изучить упражнения",heroNote:"Постепенность · Техника · Восстановление",visualLabel:"Прогресс — это последовательность.",stat1:"Начни с доступного",stat2:"Соблюдай технику",stat3:"Давай время на отдых",stat4:"Отмечай регулярность",programKicker:"С чего начать",programTitle:"Выбери свой формат",programSub:"Разные варианты активности — под разный опыт, доступное время и оборудование.",tagNoGear:"Без оборудования",tagBasic:"Базовый уровень",homeWorkout:"Домашняя тренировка",homeWorkoutDesc:"Простые движения с собственным весом. Подходит, чтобы освоить базовую технику и выстроить привычку.",tagDumbbells:"Гантели",tagStrength:"Силовая база",strengthWorkout:"Силовая тренировка",strengthWorkoutDesc:"Контролируемые упражнения с умеренной нагрузкой и достаточным отдыхом между подходами.",tagMobility:"Мобильность",tagRecovery:"Восстановление",lightDay:"Лёгкий день",lightDayDesc:"Спокойная ходьба, мягкая подвижность суставов и комфортная растяжка без боли.",planKicker:"План на неделю",planTitle:"Мой тренировочный ритм",planSub:"Выбери день, чтобы посмотреть пример содержания. Настраивай нагрузку под свой уровень и самочувствие.",dayMon:"Пн",dayTue:"Вт",dayWed:"Ср",dayThu:"Чт",dayFri:"Пт",daySat:"Сб",daySun:"Вс",dayStrengthA:"Сила A",dayStrengthB:"Сила B",dayStrengthC:"Сила C",dayRest:"Отдых",dayLight:"Лёгкий",dayActivity:"Активность",libraryKicker:"База движений",libraryTitle:"Библиотека упражнений",librarySub:"Краткие подсказки по технике. Начинай с комфортного варианта и прекращай движение при боли или плохом самочувствии.",filterAll:"Все",filterUpper:"Верх тела",filterLower:"Низ тела",filterCore:"Кор",filterMobility:"Мобильность",toolsKicker:"Практика каждый день",toolsTitle:"Инструменты",toolsSub:"Небольшие инструменты для организации занятия и отслеживания привычки.",timerTitle:"Таймер отдыха",timerDesc:"Выбери удобный интервал. Не торопись начинать следующий подход, если ещё не восстановился.",seconds:"сек",start:"Старт",pause:"Пауза",resume:"Продолжить",reset:"Сброс",habitTitle:"Отметки активности",habitDesc:"Отмечай выполненные пункты. Данные сохраняются на этом устройстве.",habit1:"Провёл запланированную активность",habit2:"Сделал разминку",habit3:"Выделил время на восстановление",habit4:"Соблюдал комфортный темп",adviceKicker:"Умный подход",adviceTitle:"Основы хорошей тренировки",adviceSub:"Регулярность строится не на максимальной нагрузке, а на разумном балансе.",advice1Title:"01 / Разминка",advice1Text:"Начинай с нескольких минут лёгких движений и постепенно переходи к основной части.",advice2Title:"02 / Техника прежде всего",advice2Text:"Выбирай вариант упражнения, который можешь выполнять контролируемо и без боли.",advice3Title:"03 / Восстановление — часть плана",advice3Text:"Чередуй нагрузку и отдых. Сон и паузы помогают поддерживать регулярность.",advice4Title:"04 / Постепенность",advice4Text:"Не увеличивай одновременно объём, сложность и частоту занятий. Ориентируйся на самочувствие.",notice:"Информация на сайте носит общий образовательный характер и не заменяет консультацию квалифицированного специалиста. Примеры планов не являются медицинскими назначениями. Если есть травма, заболевание, ограничения или сомнения по нагрузке, обсуди тренировки со специалистом и ответственным взрослым. Не тренируйся через боль.",footerLine:"Двигайся осознанно. Сохраняй свой ритм.",footerProject:"Учебный фитнес-проект",saved:"Сохранено",timerDone:"Время отдыха завершено",habitSaved:"Отметка сохранена",marked:n=>`${n} из 4 отмечено`,smooth:"Выполняй плавно и без боли",
+days:["ПОНЕДЕЛЬНИК · СИЛА A","ВТОРНИК · ОТДЫХ","СРЕДА · СИЛА B","ЧЕТВЕРГ · ЛЁГКИЙ ДЕНЬ","ПЯТНИЦА · СИЛА C","СУББОТА · АКТИВНОСТЬ","ВОСКРЕСЕНЬЕ · ОТДЫХ"],
+plans:[
+["Базовая силовая","Пример занятия: спокойный темп, контроль движения, отдых между подходами.",[["Приседание к стулу","2 подхода × 8–10 повторений"],["Отжимания от высокой опоры","2 × 6–10"],["Ягодичный мост","2 × 10–12"],["Планка с колен","2 × 15–25 секунд"]]],
+["Восстановление","День без силовой нагрузки. Полноценный отдых — нормальная часть тренировочного процесса.",[["Спокойная прогулка","По желанию, в комфортном темпе"],["Мягкая подвижность","5–10 минут без боли"]]],
+["Силовая база","Сосредоточься на устойчивом положении тела и плавном выполнении движений.",[["Шаги на невысокую платформу","2 × 8 на каждую сторону"],["Тяга лёгкой резинки","2 × 10"],["Подъём на носки","2 × 10–12"],["Dead bug","2 × 6 на сторону"]]],
+["Лёгкая активность","Небольшая активность без цели утомиться. Остановись, если чувствуешь дискомфорт.",[["Ходьба","В удобном темпе"],["Мягкая мобильность","5–10 минут"]]],
+["Силовая практика","Повторяй только те движения, которые уже освоил. Оставляй запас сил.",[["Приседание к стулу","2 × 8–10"],["Жим от стены","2 × 8–10"],["Bird dog","2 × 6 на сторону"],["Ягодичный мост","2 × 10"]]],
+["Активный день","Выбери приятный вид движения: прогулку, велосипед или подвижную игру.",[["Любимая активность","В комфортном темпе"],["Спокойная заминка","По самочувствию"]]],
+["Полный отдых","Восстановись и оцени, как ты себя чувствуешь. Не нужно компенсировать пропущенные занятия.",[["Отдых","Без обязательной тренировки"],["Планирование недели","Выбери удобные дни и время"]]]
+],
+exercises:[
+["◉","Отжимание от стены","upper","Верх тела","Держи корпус ровно, сгибай локти без резких движений."],
+["↗","Тяга резинки","upper","Верх тела","Плечи опущены, локти веди назад, не раскачивай корпус."],
+["✳","Жим гантелей лёжа","upper","Верх тела","Используй лёгкий вес, устойчивую опору и контролируемую амплитуду."],
+["⌂","Приседание к стулу","lower","Низ тела","Отводи таз назад и вставай плавно, сохраняя устойчивость."],
+["⌁","Ягодичный мост","lower","Низ тела","Поднимай таз без переразгибания поясницы."],
+["↑","Подъём на носки","lower","Низ тела","Держись за опору при необходимости, двигайся без рывков."],
+["◇","Dead bug","core","Кор","Сохраняй устойчивое положение корпуса, двигайся медленно."],
+["⌖","Bird dog","core","Кор","Вытягивай противоположные руку и ногу, не поворачивая таз."],
+["≈","Мягкая мобильность","mobility","Мобильность","Двигайся в комфортном диапазоне, не пружинь и не форсируй растяжку."]
+]},
+en:{
+visualSystem:"FORMA / TRAINING SYSTEM",navPlan:"My plan",navPrograms:"Programs",navLibrary:"Exercises",navAdvice:"Guides",navTools:"Tools",navCta:"Open plan ↗",eyebrow:"YOUR PACE. YOUR RULES.",heroTitle:'Stronger in motion.<br><span>Clearer in mind.</span>',heroCopy:"Train with intention: clear plans, exercise technique and practical tools that help you stay consistent — without chasing quick results.",heroPlan:"View the plan →",heroLibrary:"Explore exercises",heroNote:"Progress · Technique · Recovery",visualLabel:"Progress is built through consistency.",stat1:"Start where you are",stat2:"Focus on good form",stat3:"Make time to recover",stat4:"Track your consistency",programKicker:"GET STARTED",programTitle:"Choose your approach",programSub:"Activity options for different experience levels, schedules and equipment.",tagNoGear:"No equipment",tagBasic:"Beginner-friendly",homeWorkout:"At-home workout",homeWorkoutDesc:"Simple bodyweight movements to help you learn the basics and build a consistent routine.",tagDumbbells:"Dumbbells",tagStrength:"Strength basics",strengthWorkout:"Strength session",strengthWorkoutDesc:"Controlled exercises with moderate effort and enough rest between sets.",tagMobility:"Mobility",tagRecovery:"Recovery",lightDay:"Light day",lightDayDesc:"Easy walking, gentle joint mobility and comfortable stretching without pain.",planKicker:"WEEKLY PLAN",planTitle:"Your training rhythm",planSub:"Choose a day to see a sample session. Adjust activity to your experience and how you feel.",dayMon:"Mon",dayTue:"Tue",dayWed:"Wed",dayThu:"Thu",dayFri:"Fri",daySat:"Sat",daySun:"Sun",dayStrengthA:"Strength A",dayStrengthB:"Strength B",dayStrengthC:"Strength C",dayRest:"Rest",dayLight:"Light",dayActivity:"Activity",libraryKicker:"MOVEMENT LIBRARY",libraryTitle:"Exercise library",librarySub:"Quick technique cues. Start with a comfortable variation and stop if you feel pain or unwell.",filterAll:"All",filterUpper:"Upper body",filterLower:"Lower body",filterCore:"Core",filterMobility:"Mobility",toolsKicker:"DAILY PRACTICE",toolsTitle:"Tools",toolsSub:"Simple tools to organize a session and keep track of habits.",timerTitle:"Rest timer",timerDesc:"Choose an interval that works for you. Don't rush into the next set if you haven't recovered.",seconds:"sec",start:"Start",pause:"Pause",resume:"Resume",reset:"Reset",habitTitle:"Activity check-in",habitDesc:"Tick off the items you've completed. Your data is saved on this device.",habit1:"Completed planned activity",habit2:"Warmed up",habit3:"Made time for recovery",habit4:"Kept a comfortable pace",adviceKicker:"A SMART APPROACH",adviceTitle:"The foundations of a good workout",adviceSub:"Consistency comes from a sensible balance, not from pushing as hard as possible.",advice1Title:"01 / Warm up",advice1Text:"Start with a few minutes of easy movement, then gradually move into the main session.",advice2Title:"02 / Technique first",advice2Text:"Choose an exercise variation you can perform with control and without pain.",advice3Title:"03 / Recovery is part of the plan",advice3Text:"Balance activity with rest. Sleep and breaks help you stay consistent.",advice4Title:"04 / Progress gradually",advice4Text:"Avoid increasing volume, difficulty and frequency all at once. Pay attention to how you feel.",notice:"This website provides general educational information and does not replace advice from a qualified professional. Sample plans are not medical prescriptions. If you have an injury, health condition, limitation or questions about exercise, discuss your training with a professional and a responsible adult. Do not exercise through pain.",footerLine:"Move with intention. Find your own pace.",footerProject:"Educational fitness project",saved:"Saved",timerDone:"Rest time is over",habitSaved:"Check-in saved",marked:n=>`${n} of 4 completed`,smooth:"Move smoothly and without pain",
+days:["MONDAY · STRENGTH A","TUESDAY · REST","WEDNESDAY · STRENGTH B","THURSDAY · LIGHT DAY","FRIDAY · STRENGTH C","SATURDAY · ACTIVITY","SUNDAY · REST"],
+plans:[
+["Basic strength","Sample session: steady pace, controlled movement and rest between sets.",[["Chair squat","2 sets × 8–10 reps"],["Incline push-up","2 × 6–10"],["Glute bridge","2 × 10–12"],["Knee plank","2 × 15–25 sec"]]],
+["Recovery","A day without strength training. Full rest is a normal part of the training process.",[["Easy walk","Optional, at a comfortable pace"],["Gentle mobility","5–10 minutes, pain-free"]]],
+["Strength basics","Focus on a stable body position and smooth, controlled movement.",[["Low step-up","2 × 8 each side"],["Light resistance-band row","2 × 10"],["Calf raise","2 × 10–12"],["Dead bug","2 × 6 each side"]]],
+["Light activity","A little movement without aiming to get tired. Stop if you feel discomfort.",[["Walking","At a comfortable pace"],["Gentle mobility","5–10 minutes"]]],
+["Strength practice","Repeat only movements you have already learned. Leave some energy in reserve.",[["Chair squat","2 × 8–10"],["Wall push-up","2 × 8–10"],["Bird dog","2 × 6 each side"],["Glute bridge","2 × 10"]]],
+["Active day","Choose a type of movement you enjoy: a walk, cycling or an active game.",[["Enjoyable activity","At a comfortable pace"],["Easy cool-down","As you feel comfortable"]]],
+["Full rest","Recover and check in with how you feel. There is no need to make up for missed sessions.",[["Rest","No workout required"],["Plan the week","Choose convenient days and times"]]]
+],
+exercises:[
+["◉","Wall push-up","upper","Upper body","Keep your body aligned and bend your elbows without sudden movements."],
+["↗","Resistance-band row","upper","Upper body","Keep your shoulders down, pull your elbows back and avoid swinging your torso."],
+["✳","Dumbbell floor press","upper","Upper body","Use a light weight, a stable setup and a controlled range of motion."],
+["⌂","Chair squat","lower","Lower body","Move your hips back and stand up smoothly while staying balanced."],
+["⌁","Glute bridge","lower","Lower body","Lift your hips without over-arching your lower back."],
+["↑","Calf raise","lower","Lower body","Hold a support if needed and move without jerking."],
+["◇","Dead bug","core","Core","Keep your torso stable and move slowly."],
+["⌖","Bird dog","core","Core","Extend the opposite arm and leg without rotating your hips."],
+["≈","Gentle mobility","mobility","Mobility","Move within a comfortable range. Avoid bouncing or forcing a stretch."]
+]}
+};
+let currentLang="ru";
+function t(key){return translations[currentLang][key]}
+const planLabel=document.getElementById("planLabel"),planTitleDynamic=document.getElementById("planTitleDynamic"),planDesc=document.getElementById("planDesc"),exerciseRows=document.getElementById("exerciseRows");
+function renderPlan(i){const p=translations[currentLang].plans[i];document.querySelectorAll(".day-btn").forEach(b=>b.classList.toggle("active",+b.dataset.day===i));planLabel.textContent=translations[currentLang].days[i];planTitleDynamic.textContent=p[0];planDesc.textContent=p[1];exerciseRows.innerHTML=p[2].map(x=>`<div class="exercise-row"><div><b>${x[0]}</b><small>${t("smooth")}</small></div><span class="dose">${x[1]}</span></div>`).join("")}
+document.querySelectorAll(".day-btn").forEach(b=>b.addEventListener("click",()=>renderPlan(+b.dataset.day)));
+function renderLibrary(filter="all"){document.getElementById("libraryGrid").innerHTML=translations[currentLang].exercises.filter(e=>filter==="all"||e[2]===filter).map(e=>`<article class="exercise-card"><div class="symbol">${e[0]}</div><span class="tag">${e[3]}</span><h3>${e[1]}</h3><p>${e[4]}</p></article>`).join("")}
+let activeFilter="all";
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");activeFilter=b.dataset.filter;renderLibrary(activeFilter)}));
+let remaining=60,interval=null;const display=document.getElementById("timerDisplay"),toggle=document.getElementById("timerToggle");
+function showTime(){display.textContent=String(Math.floor(remaining/60)).padStart(2,"0")+":"+String(remaining%60).padStart(2,"0")}
+function setToggleLabel(key){toggle.textContent=t(key)}
+document.querySelectorAll("[data-seconds]").forEach(b=>b.addEventListener("click",()=>{clearInterval(interval);interval=null;remaining=+b.dataset.seconds;setToggleLabel("start");showTime()}));
+toggle.addEventListener("click",()=>{if(interval){clearInterval(interval);interval=null;setToggleLabel("resume");return}if(remaining<=0)remaining=60;setToggleLabel("pause");interval=setInterval(()=>{remaining--;showTime();if(remaining<=0){clearInterval(interval);interval=null;setToggleLabel("start");notify(t("timerDone"))}},1000)});
+document.getElementById("timerReset").addEventListener("click",()=>{clearInterval(interval);interval=null;remaining=60;setToggleLabel("start");showTime()});showTime();
+const habitKey="forma-habits-v1";let habits=[];try{habits=JSON.parse(localStorage.getItem(habitKey)||"[false,false,false,false]")}catch(e){habits=[false,false,false,false]}
+function paintHabits(){document.querySelectorAll("[data-habit]").forEach(c=>c.checked=!!habits[+c.dataset.habit]);let n=habits.filter(Boolean).length;document.getElementById("habitProgress").style.width=(n/4*100)+"%";document.getElementById("habitCount").textContent=t("marked")(n)}
+document.querySelectorAll("[data-habit]").forEach(c=>c.addEventListener("change",()=>{habits[+c.dataset.habit]=c.checked;localStorage.setItem(habitKey,JSON.stringify(habits));paintHabits();notify(t("habitSaved"))}));
+function notify(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),1800)}
+function setLanguage(lang){currentLang=lang==="en"?"en":"ru";document.documentElement.lang=currentLang;document.getElementById("menuBtn").setAttribute("aria-label",currentLang==="ru"?"Открыть меню":"Open menu");document.title=currentLang==="ru"?"FORMA — тренируйся осознанно":"FORMA — train with intention";document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(translations[currentLang][key]!==undefined)el.innerHTML=translations[currentLang][key]});document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===currentLang));localStorage.setItem("forma-language",currentLang);renderPlan(+document.querySelector(".day-btn.active").dataset.day);renderLibrary(activeFilter);paintHabits();if(!interval)setToggleLabel("start")}
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
+document.getElementById("menuBtn").addEventListener("click",()=>document.getElementById("navlinks").classList.toggle("open"));
+document.querySelectorAll(".navlinks a").forEach(a=>a.addEventListener("click",()=>document.getElementById("navlinks").classList.remove("open")));
+document.getElementById("year").textContent=new Date().getFullYear();
+const savedLang=localStorage.getItem("forma-language");renderPlan(0);renderLibrary();paintHabits();if(savedLang==="en")setLanguage("en");
+</script>
+
+<style>
+/* FORMA expanded library */
+.library-tools{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin:18px 0}
+.library-tools input,.library-tools select{width:100%;min-width:0;background:#0b110d;border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
+.library-status{color:var(--muted);font-size:13px;margin:8px 0 16px}
+.exercise-card{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.exercise-card .exercise-photo{width:100%;aspect-ratio:16/10;object-fit:contain;background:#e8e8e8;display:block}
+.exercise-card .exercise-info{padding:16px;display:flex;flex-direction:column;flex:1}
+.exercise-card .exercise-info p{flex:1}
+.exercise-card .exercise-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.exercise-card .meta-pill{font-size:11px;color:#c5d1c8;border:1px solid var(--line);border-radius:99px;padding:4px 8px}
+.exercise-card .details-btn{margin-top:12px;border:1px solid #718b58;background:#b7f36b;color:#10170d;border-radius:99px;padding:10px 14px;font-weight:800}
+.library-empty{grid-column:1/-1;padding:24px;border:1px solid var(--line);border-radius:16px;color:var(--muted)}
+.exercise-modal{position:fixed;inset:0;z-index:100;background:#000b;display:none;place-items:center;padding:18px}
+.exercise-modal.open{display:grid}
+.exercise-modal-panel{width:min(720px,100%);max-height:90vh;overflow:auto;background:#111815;border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.exercise-modal-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exercise-modal-close{border:1px solid var(--line);background:#ffffff10;color:var(--text);border-radius:10px;padding:8px 12px}
+.exercise-modal img{width:100%;max-height:300px;object-fit:contain;background:#e8e8e8;border-radius:14px;margin:14px 0}
+.exercise-modal li{margin:8px 0;color:#d4ded7}
+.exercise-modal a{color:var(--green);text-decoration:underline}
+@media(max-width:650px){.library-tools{grid-template-columns:1fr}.exercise-card .exercise-photo{aspect-ratio:16/9}}
+</style>
+<script>
+(function(){
+  const LIB_URL="https://exercise-dataset.com/exercises.json";
+  const IMG_BASE="https://cdn.jsdelivr.net/gh/RepDB/exercise-dataset@main/";
+  let fullExercises=[];
+  let libraryLoaded=false;
+  let activeGroup="all";
+  let searchTerm="";
+  let equipmentFilter="all";
+  let levelFilter="all";
+  let selectedExercise=null;
+
+  const labels={
+    ru:{search:"Поиск упражнения...",equipment:"Все оборудование",level:"Любой уровень",all:"Все",beginner:"Начальный",intermediate:"Средний",advanced:"Продвинутый",upper:"Верх тела",lower:"Низ тела",core:"Кор",mobility:"Мобильность",loading:"Загружаем библиотеку упражнений…",loaded:"упражнений в библиотеке",error:"Не удалось загрузить внешнюю базу. Проверь подключение к интернету и обнови страницу.",details:"Подробнее",muscles:"Мышцы",gear:"Оборудование",difficulty:"Уровень",steps:"Как выполнять",tips:"Подсказки по технике",source:"Открыть страницу упражнения",close:"Закрыть",noGear:"Без оборудования",imageNote:"Иллюстрация упражнения",credit:"Данные упражнений предоставлены RepDB"},
+    en:{search:"Search exercises...",equipment:"All equipment",level:"Any level",all:"All",beginner:"Beginner",intermediate:"Intermediate",advanced:"Advanced",upper:"Upper body",lower:"Lower body",core:"Core",mobility:"Mobility",loading:"Loading exercise library…",loaded:"exercises in the library",error:"Could not load the exercise database. Check your internet connection and refresh.",details:"Details",muscles:"Muscles",gear:"Equipment",difficulty:"Level",steps:"How to perform",tips:"Technique tips",source:"Open exercise page",close:"Close",noGear:"No equipment",imageNote:"Exercise illustration",credit:"Exercise data provided by RepDB"}
+  };
+  const L=()=>labels[document.documentElement.lang==="en"?"en":"ru"];
+  const $=id=>document.getElementById(id);
+  const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const text=(obj,lang,base)=>obj?.[base+"_"+lang]||obj?.[base+"_en"]||"";
+  const arr=x=>Array.isArray(x)?x:[];
+  const imgFor=e=>{const im=e.images?.flat||{};const p=im.peak||im.main||im.start;return p?(p.startsWith("http")?p:IMG_BASE+p):""};
+  const groupFor=e=>{
+    const b=(e.body_part||"").toLowerCase();
+    const m=arr(e.primary_muscles).join(" ").toLowerCase();
+    const c=(e.category||"").toLowerCase();
+    if(/stretch|mobility/.test(c))return "mobility";
+    if(/abdom|waist|core/.test(b)||/abdom|oblique|rectus-abdominis/.test(m))return "core";
+    if(/leg|lower|glute|calf|thigh/.test(b)||/quadriceps|hamstring|glute|calf/.test(m))return "lower";
+    return "upper";
+  };
+  const langCode=()=>"en";
+  function addControls(){
+    const filters=$("filters");
+    if(!filters||$("formaLibraryTools"))return;
+    filters.insertAdjacentHTML("afterend",`
+      <div class="library-tools" id="formaLibraryTools">
+        <input id="formaSearch" type="search" placeholder="${L().search}" aria-label="${L().search}">
+        <select id="formaEquipment" aria-label="${L().equipment}"><option value="all">${L().equipment}</option></select>
+        <select id="formaLevel" aria-label="${L().level}">
+          <option value="all">${L().level}</option>
+          <option value="beginner">${L().beginner}</option>
+          <option value="intermediate">${L().intermediate}</option>
+          <option value="advanced">${L().advanced}</option>
+        </select>
+      </div>
+      <div class="library-status" id="formaLibraryStatus">${L().loading}</div>`);
+    const modal=document.createElement("div");
+    modal.id="formaExerciseModal";modal.className="exercise-modal";
+    modal.innerHTML=`<div class="exercise-modal-panel" role="dialog" aria-modal="true" aria-labelledby="formaModalTitle">
+      <div class="exercise-modal-top"><b id="formaModalTitle"></b><button class="exercise-modal-close" id="formaModalClose">${L().close}</button></div>
+      <div id="formaModalBody"></div></div>`;
+    document.body.appendChild(modal);
+    $("formaSearch").addEventListener("input",e=>{searchTerm=e.target.value.toLowerCase().trim();renderExpanded();});
+    $("formaEquipment").addEventListener("change",e=>{equipmentFilter=e.target.value;renderExpanded();});
+    $("formaLevel").addEventListener("change",e=>{levelFilter=e.target.value;renderExpanded();});
+    $("formaModalClose").addEventListener("click",closeModal);
+    modal.addEventListener("click",e=>{if(e.target===modal)closeModal();});
+    $("libraryGrid").addEventListener("click",e=>{
+      const btn=e.target.closest("[data-exercise-id]");
+      if(!btn)return;
+      const ex=fullExercises.find(x=>x.id===btn.dataset.exerciseId);
+      if(ex)openModal(ex);
+    });
+    document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+      activeGroup=b.dataset.filter||"all";renderExpanded();
+    }));
+  }
+  function equipmentName(value){
+    if(!value)return L().noGear;
+    return value.replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  }
+  function renderExpanded(){
+    const grid=$("libraryGrid");if(!grid||!libraryLoaded)return;
+    const lang=langCode();
+    const list=fullExercises.filter(e=>{
+      const name=(e.name_en||"").toLowerCase();
+      const desc=(e.description_en||"").toLowerCase();
+      const muscles=arr(e.primary_muscles).join(" ").toLowerCase();
+      const q=!searchTerm||name.includes(searchTerm)||desc.includes(searchTerm)||muscles.includes(searchTerm);
+      const group=activeGroup==="all"||groupFor(e)===activeGroup;
+      const gear=equipmentFilter==="all"||(e.equipment||"bodyweight")===equipmentFilter;
+      const level=levelFilter==="all"||e.difficulty===levelFilter;
+      return q&&group&&gear&&level;
+    });
+    $("formaLibraryStatus").textContent=`${list.length} / ${fullExercises.length} ${L().loaded}`;
+    if(!list.length){grid.innerHTML=`<div class="library-empty">${document.documentElement.lang==="en"?"No exercises match these filters.":"По этим фильтрам упражнения не найдены."}</div>`;return;}
+    grid.innerHTML=list.map(e=>{
+      const image=imgFor(e);
+      const muscle=arr(e.primary_muscles).slice(0,3).join(", ");
+      return `<article class="exercise-card">
+        ${image?`<img class="exercise-photo" loading="lazy" src="${esc(image)}" alt="${esc(e.name_en)}" onerror="this.style.display='none'">`:`<div class="exercise-photo"></div>`}
+        <div class="exercise-info">
+          <div class="exercise-meta"><span class="meta-pill">${esc(e.body_part||e.category||"")}</span><span class="meta-pill">${esc(e.difficulty||"")}</span></div>
+          <h3>${esc(e.name_en)}</h3><p>${esc(e.description_en||"")}</p>
+          <small style="color:var(--muted)">${esc(muscle)}</small>
+          <button class="details-btn" data-exercise-id="${esc(e.id)}">${L().details} →</button>
+        </div></article>`;
+    }).join("");
+  }
+  function openModal(e){
+    selectedExercise=e;
+    const im=e.images?.flat||{};
+    const path=im.peak||im.main||im.start;
+    const image=path?(path.startsWith("http")?path:IMG_BASE+path):"";
+    const instructions=arr(e.instructions_en);
+    const tips=arr(e.tips_en);
+    const muscles=[...arr(e.primary_muscles),...arr(e.secondary_muscles)].join(", ")||"—";
+    const gear=e.equipment?equipmentName(e.equipment):L().noGear;
+    const detailUrl="https://exercise-dataset.com/exercise/"+encodeURIComponent(e.id)+"/";
+    $("formaModalTitle").textContent=e.name_en||"Exercise";
+    $("formaModalBody").innerHTML=`
+      ${image?`<img src="${esc(image)}" alt="${esc(e.name_en)}">`:""}
+      <p>${esc(e.description_en||"")}</p>
+      <p><b>${L().muscles}:</b> ${esc(muscles)}</p>
+      <p><b>${L().gear}:</b> ${esc(gear)}</p>
+      <p><b>${L().difficulty}:</b> ${esc(e.difficulty||"—")}</p>
+      <h3>${L().steps}</h3><ol>${instructions.map(s=>`<li>${esc(s)}</li>`).join("")||"<li>—</li>"}</ol>
+      ${tips.length?`<h3>${L().tips}</h3><ul>${tips.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}
+      <p><a href="${detailUrl}" target="_blank" rel="noopener noreferrer">${L().source} ↗</a></p>`;
+    $("formaExerciseModal").classList.add("open");
+    document.body.style.overflow="hidden";
+  }
+  function closeModal(){$("formaExerciseModal")?.classList.remove("open");document.body.style.overflow="";}
+  async function loadDatabase(){
+    addControls();
+    try{
+      const response=await fetch(LIB_URL,{cache:"force-cache"});
+      if(!response.ok)throw new Error("HTTP "+response.status);
+      const data=await response.json();
+      if(!Array.isArray(data.exercises)||!data.exercises.length)throw new Error("Invalid dataset");
+      fullExercises=data.exercises;libraryLoaded=true;
+      const select=$("formaEquipment");
+      const equipment=[...new Set(fullExercises.map(e=>e.equipment).filter(Boolean))].sort();
+      select.innerHTML=`<option value="all">${L().equipment}</option>`+equipment.map(x=>`<option value="${esc(x)}">${esc(equipmentName(x))}</option>`).join("");
+      renderExpanded();
+    }catch(error){
+      console.warn("FORMA exercise library:",error);
+      $("formaLibraryStatus").textContent=L().error;
+    }
+  }
+  // Re-apply language labels and rerender when the existing RU/EN switch is used.
+  const originalSetLanguage=window.setLanguage;
+  document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>{
+    setTimeout(()=>{
+      if($("formaSearch"))$("formaSearch").placeholder=L().search;
+      if($("formaEquipment"))$("formaEquipment").options[0].textContent=L().equipment;
+      if($("formaLevel"))$("formaLevel").options[0].textContent=L().level;
+      if(libraryLoaded)renderExpanded();
+    },0);
+  }));
+  // Existing library renderer remains as fallback until the full dataset arrives.
+  loadDatabase();
+})();
+</script>
+
+</body>
+</html>
