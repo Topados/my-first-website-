@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://topados.github.io/my-first-website-/forma-sitemap.xml
