@@ -824,6 +824,42 @@ apply();renderPlan(day());draw();
 })();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
+<style>.how-pics img~img{display:none}</style>
+<script>
+/* Анимация упражнений: плавный переход между кадрами «начало» и «пик» */
+(()=>{
+const RE=/-(start|peak)\.webp$/,cache=new Map();
+function loaded(url){
+  let i=cache.get(url);
+  if(!i){i=new Image();i.src=url;cache.set(url,i);}
+  return i.complete&&i.naturalWidth>0;
+}
+/* старый кадр плавно растворяется поверх нового */
+function fade(img){
+  if(!img.animate||!img.offsetWidth)return;
+  const g=document.createElement("span"),c=getComputedStyle(img);
+  g.setAttribute("aria-hidden","true");
+  Object.assign(g.style,{position:"absolute",pointerEvents:"none",margin:"0",padding:"0",
+    left:img.offsetLeft+"px",top:img.offsetTop+"px",width:img.offsetWidth+"px",height:img.offsetHeight+"px",
+    background:`${c.backgroundColor} url("${img.src}") center/contain no-repeat`,borderRadius:c.borderRadius});
+  img.after(g);
+  g.animate([{opacity:1},{opacity:0}],{duration:700,easing:"ease-in-out",fill:"forwards"});
+  setTimeout(()=>g.remove(),750);
+}
+let peak=false;
+setInterval(()=>{
+  if(document.hidden)return;
+  peak=!peak;
+  document.querySelectorAll('img[src$="-start.webp"],img[src$="-peak.webp"]').forEach(img=>{
+    const r=img.getBoundingClientRect();
+    if(!r.width||r.bottom<0||r.top>innerHeight)return;
+    const a=img.src.replace(RE,"-start.webp"),b=img.src.replace(RE,"-peak.webp");
+    const okA=loaded(a),okB=loaded(b),next=peak?b:a;
+    if(okA&&okB&&img.src!==next){fade(img);img.src=next;}
+  });
+},1400);
+})();
+</script>
 </body>
 
 </html>
